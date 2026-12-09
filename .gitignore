@@ -1,0 +1,10 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & test artifacts
+node_modules/
+*.log
+npm-debug.log*

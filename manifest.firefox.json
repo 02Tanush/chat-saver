@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Chat Saver",
+  "version": "0.2.0",
+  "description": "Save any AI chat as a clean PDF or Markdown file in one click. Everything happens locally in your browser.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "scripts": [
+      "src/background/service-worker.js"
+    ]
+  },
+  "action": {
+    "default_title": "Chat Saver",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "src/shared/namespace.js",
+        "src/shared/sites.js",
+        "src/shared/ast.js",
+        "src/content/adapters/base.js",
+        "src/content/adapters/chatgpt.js",
+        "src/content/adapters/claude.js",
+        "src/content/adapters/registry.js",
+        "src/content/dom-to-ast.js",
+        "src/content/scanner.js",
+        "src/content/extractor.js",
+        "src/content/content.js"
+      ]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chat-saver@example.local",
+      "strict_min_version": "115.0"
+    }
+  }
+}

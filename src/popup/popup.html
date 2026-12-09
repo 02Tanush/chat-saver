@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat Saver</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="shell" id="app">
+    <header class="top">
+      <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg></span><div><h1>Chat Saver</h1><p>Save any AI chat in one click</p></div></div>
+      <span class="pill" id="site-pill" hidden></span>
+    </header>
+
+    <section class="card" id="view-loading" aria-live="polite"><p class="muted center">Looking for a chat on this page…</p></section>
+
+    <section class="card" id="view-ready" hidden>
+      <h2 class="card-h">Save this chat</h2>
+      <p class="chat-title" id="chat-title"></p>
+      <dl class="stats">
+        <div><dt>Website</dt><dd id="st-site">–</dd></div>
+        <div><dt id="st-msgs-l">Messages in page</dt><dd id="st-msgs">0</dd></div>
+        <div><dt>Code blocks</dt><dd id="st-code">0</dd></div>
+        <div id="row-check" hidden><dt>Full scan</dt><dd id="st-check">–</dd></div>
+      </dl>
+      <fieldset class="scope">
+        <legend>What to save</legend>
+        <label class="opt"><input type="radio" name="scope" value="all" checked><span class="dot"></span><span>Entire conversation</span></label>
+        <label class="opt"><input type="radio" name="scope" value="selected"><span class="dot"></span><span>Selected messages only</span><em id="sel-count" hidden>0</em></label>
+      </fieldset>
+      <div class="picker" id="picker" hidden>
+        <div class="picker-bar">
+          <button class="link" id="sel-all" type="button">Select all</button><button class="link" id="sel-none" type="button">Deselect all</button>
+          <span class="muted" id="sel-text">0 of 0 selected</span>
+        </div>
+        <ul class="msgs" id="msg-list" aria-label="Messages"></ul>
+        <p class="hint">Tip: hold Shift to select a range.</p>
+      </div>
+      <div class="field"><label for="fname">File name</label><input id="fname" type="text" spellcheck="false" autocomplete="off" maxlength="160"><small>.pdf or .md is added automatically</small></div>
+      <div class="field inline"><label for="pagesize">PDF page size</label><select id="pagesize"><option value="A4">A4</option><option value="Letter">US Letter</option></select></div>
+      <div class="actions">
+        <button class="btn primary" id="btn-pdf" type="button">Save as PDF</button>
+        <button class="btn outline" id="btn-md" type="button">Save as Markdown</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite" data-state="idle">
+        <div class="bar" aria-hidden="true"><i id="bar-fill"></i></div><p id="status-text">Ready.</p>
+        <div class="status-actions"><button class="link" id="btn-cancel" type="button" hidden>Cancel</button><button class="link" id="btn-folder" type="button" hidden>Show in folder</button></div>
+      </div>
+      <div class="warn" id="warn" hidden role="alert">
+        <strong>The conversation may be incomplete</strong>
+        <ul id="warn-list"></ul>
+        <div class="warn-actions"><button class="btn outline sm" id="btn-rescan" type="button">Scan again</button><button class="btn warn-btn sm" id="btn-anyway" type="button">Save what was captured</button></div>
+      </div>
+    </section>
+
+    <section class="card" id="view-empty" hidden>
+      <h2 class="card-h" id="empty-h">Open an AI chat to save it</h2>
+      <p class="muted" id="empty-p"></p>
+      <ul class="sites" id="site-list"></ul>
+    </section>
+
+    <footer>Everything stays on your device. Nothing is sent to any server.</footer>
+  </main>
+  <script src="../shared/namespace.js"></script>
+  <script src="../shared/sites.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/ast.js"></script>
+  <script src="../shared/format.js"></script>
+  <script src="../shared/markdown-render.js"></script>
+  <script src="../pdf/ttf.js"></script>
+  <script src="../pdf/pdf-writer.js"></script>
+  <script src="../pdf/pdf-layout.js"></script>
+  <script src="../exporters/markdown.js"></script>
+  <script src="../exporters/pdf.js"></script>
+  <script src="../shared/download.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
